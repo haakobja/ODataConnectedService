@@ -75,5 +75,12 @@ namespace Microsoft.OData.CodeGen.Common
         };
 
         public static Dictionary<string, Version> SupportedEdmxNamespaces => supportedEdmxNamespaces;
+
+        private static Version[] supportedEdmxVersionForV3 =
+        {
+            EdmxVersion1, EdmxVersion2, EdmxVersion3
+        };
+
+        public static Version[] SupportedEdmxVersionForV3 => supportedEdmxVersionForV3;
     }
 }

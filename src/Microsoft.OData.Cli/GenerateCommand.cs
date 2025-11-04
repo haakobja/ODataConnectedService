@@ -225,7 +225,7 @@ namespace Microsoft.OData.Cli
                 {
                     await GenerateCodeForV4Clients(options, console, version).ConfigureAwait(false);
                 }
-                else if (version == Constants.EdmxVersion3)
+                else if (Constants.SupportedEdmxVersionForV3.Contains(version))
                 {
                     await GenerateCodeForV3Clients(options, console, version).ConfigureAwait(false);
                 }
@@ -368,7 +368,7 @@ namespace Microsoft.OData.Cli
 
         private async Task GenerateCodeForV4Clients(GenerateOptions generateOptions, IConsole console, Version edmxVersion)
         {
-            var serviceConfiguration = GetServiceConfiguration<ServiceConfigurationV4>(generateOptions);
+            var serviceConfiguration = this.GetServiceConfiguration<ServiceConfigurationV4>(generateOptions);
             Project project = ProjectHelper.CreateProjectInstance(generateOptions.OutputDir);
             BaseCodeGenDescriptor codeGenDescriptor = new CodeGenDescriptorFactory().Create(
                 edmxVersion,
@@ -381,7 +381,7 @@ namespace Microsoft.OData.Cli
 
         private async Task GenerateCodeForV3Clients(GenerateOptions generateOptions, IConsole console, Version edmxVersion)
         {
-            var serviceConfiguration = GetServiceConfiguration<ServiceConfiguration>(generateOptions);
+            var serviceConfiguration = this.GetServiceConfiguration<ServiceConfiguration>(generateOptions);
             Project project = ProjectHelper.CreateProjectInstance(generateOptions.OutputDir);
             BaseCodeGenDescriptor codeGenDescriptor = new CodeGenDescriptorFactory().Create(
                 edmxVersion,
