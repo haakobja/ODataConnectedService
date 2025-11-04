@@ -223,11 +223,11 @@ namespace Microsoft.OData.Cli
                 MetadataReader.ProcessServiceMetadata(config, out Version version);
                 if (version == Constants.EdmxVersion4)
                 {
-                    await GenerateCodeForV4Clients(options, console).ConfigureAwait(false);
+                    await GenerateCodeForV4Clients(options, console, version).ConfigureAwait(false);
                 }
                 else if (version == Constants.EdmxVersion3)
                 {
-                    await GenerateCodeForV3Clients(options, console).ConfigureAwait(false);
+                    await GenerateCodeForV3Clients(options, console, version).ConfigureAwait(false);
                 }
             }
             catch (Exception ex)
@@ -366,12 +366,12 @@ namespace Microsoft.OData.Cli
             }
         }
 
-        private async Task GenerateCodeForV4Clients(GenerateOptions generateOptions, IConsole console)
+        private async Task GenerateCodeForV4Clients(GenerateOptions generateOptions, IConsole console, Version edmxVersion)
         {
             var serviceConfiguration = GetServiceConfiguration<ServiceConfigurationV4>(generateOptions);
             Project project = ProjectHelper.CreateProjectInstance(generateOptions.OutputDir);
             BaseCodeGenDescriptor codeGenDescriptor = new CodeGenDescriptorFactory().Create(
-                Constants.EdmxVersion4,
+                edmxVersion,
                 new ODataCliFileHandler(new ODataCliMessageLogger(console), project),
                 new ODataCliMessageLogger(console),
                 new ODataCliPackageInstaller(project, new ODataCliMessageLogger(console)));
@@ -379,12 +379,12 @@ namespace Microsoft.OData.Cli
             await codeGenDescriptor.AddGeneratedClientCodeAsync(serviceConfiguration.Endpoint, generateOptions.OutputDir, LanguageOption.GenerateCSharpCode, serviceConfiguration).ConfigureAwait(false);
         }
 
-        private async Task GenerateCodeForV3Clients(GenerateOptions generateOptions, IConsole console)
+        private async Task GenerateCodeForV3Clients(GenerateOptions generateOptions, IConsole console, Version edmxVersion)
         {
             var serviceConfiguration = GetServiceConfiguration<ServiceConfiguration>(generateOptions);
             Project project = ProjectHelper.CreateProjectInstance(generateOptions.OutputDir);
             BaseCodeGenDescriptor codeGenDescriptor = new CodeGenDescriptorFactory().Create(
-                Constants.EdmxVersion3,
+                edmxVersion,
                 new ODataCliFileHandler(new ODataCliMessageLogger(console), project),
                 new ODataCliMessageLogger(console),
                 new ODataCliPackageInstaller(project,
