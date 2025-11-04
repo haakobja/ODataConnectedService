@@ -59,11 +59,9 @@ namespace Microsoft.OData.CodeGen.CodeGeneration
                 Credentials = System.Net.CredentialCache.DefaultNetworkCredentials
             };
 
-            var permissionSet = new PermissionSet(System.Security.Permissions.PermissionState.Unrestricted);
-
             var settings = new XmlReaderSettings
             {
-                XmlResolver = new XmlSecureResolver(xmlUrlResolver, permissionSet)
+                XmlResolver = xmlUrlResolver,
             };
 
             using (var reader = XmlReader.Create(metadataUri, settings))
